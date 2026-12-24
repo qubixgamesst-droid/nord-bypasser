@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090d18">
-<title>Nord Bypasser v5.0</title>
+<title>Nord Bypasser v6.0</title>
 <style>
 :root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#26344c;--muted:#9aa9c2;--blue:#65a7ff;--cyan:#6de1e5}
 *{box-sizing:border-box}
@@ -30,6 +30,12 @@ button{border:0;border-radius:11px;padding:13px 16px;font-weight:700;cursor:poin
 .status strong{display:block;margin-bottom:5px}
 .status span,.steps p{font-size:13px;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
 .steps h3{font-size:14px;margin:0 0 8px}
+.verify-note{margin-top:12px;padding:12px;border:1px solid #355477;border-radius:10px;background:#101f35}
+.verify-note strong{display:block;font-size:13px;margin-bottom:5px}
+.verify-note p{margin:0;color:#b8c9e2;font-size:12px;line-height:1.5}
+.verify-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px}
+.verify-actions button{flex:1}
+.done{display:none;margin-top:10px;padding:10px;border-radius:9px;background:#12352f;color:#a8f0d5;font-size:12px;line-height:1.5}
 .steps ol{padding-left:20px;margin:8px 0}
 .steps li{font-size:13px;color:#cbd7eb;line-height:1.6;margin:4px 0}
 .hint{font-size:12px;color:var(--muted);line-height:1.55;margin:15px 2px 0}
@@ -58,7 +64,8 @@ button{border:0;border-radius:11px;padding:13px 16px;font-weight:700;cursor:poin
 <button class="secondary" id="paste">Tempel</button>
 </div>
 <div class="status" id="status" role="status" aria-live="polite">
-<strong id="resultTitle"></strong><span id="resultText"></span>
+<strong id="resultTitle"></strong>
+<span id="resultText"></span>
 <div class="actions">
 <button class="primary" id="open">Buka Situs Resmi</button>
 <button class="secondary" id="copy">Salin URL</button>
@@ -72,12 +79,24 @@ button{border:0;border-radius:11px;padding:13px 16px;font-weight:700;cursor:poin
 <li>Setelah selesai, lanjutkan melalui tombol atau petunjuk yang tersedia di situs tersebut.</li>
 <li>Kembali ke Nord jika ingin memeriksa link lain.</li>
 </ol>
+<div class="verify-note">
+<strong>CAPTCHA tidak muncul?</strong>
+<p>Itu normal. Tidak semua tautan meminta CAPTCHA. Jika CAPTCHA diminta, selesaikan langsung di halaman resmi. Nord tidak membuat CAPTCHA sendiri dan tidak bisa memastikan apakah verifikasi berhasil.</p>
+<div class="verify-actions">
+<button class="secondary" id="reopen">Buka Linkvertise Lagi</button>
+<button class="secondary" id="manualDone">Saya sudah selesai</button>
+</div>
+<div class="done" id="doneNote" role="status">Kamu menandai bahwa langkah di situs sudah selesai. Status ini hanya konfirmasi manual, bukan hasil pemeriksaan dari Linkvertise.</div>
+</div>
 <p>Nord tidak membaca jawaban CAPTCHA, mendeteksi kelulusan verifikasi, atau melewati timer/iklan secara otomatis.</p>
 </div>
 <p class="hint">Pemeriksaan URL dilakukan di browser. Nord tidak mengirim link ke server.</p>
-<div class="history" id="history" hidden><h3>Riwayat sesi ini</h3><div id="historyList"></div></div>
+<div class="history" id="history" hidden>
+<h3>Riwayat sesi ini</h3>
+<div id="historyList"></div>
+</div>
 </section>
-<div class="foot">NORD BYPASSER · V5.0</div>
+<div class="foot">NORD BYPASSER · V6.0</div>
 </main>
 <script>
 const input=document.getElementById('url');
@@ -129,6 +148,7 @@ document.getElementById('resultTitle').textContent=found.service+' terdeteksi';
 document.getElementById('resultText').textContent='URL valid. Buka situs resmi untuk melanjutkan verifikasi secara manual.';
 statusBox.style.display='block';
 steps.style.display='block';
+document.getElementById('doneNote').style.display='none';
 historyItems.unshift(found);
 historyItems.splice(4);
 renderHistory();
@@ -144,7 +164,12 @@ document.getElementById('resultText').textContent=e.message;
 document.getElementById('open').onclick=()=>{
 if(currentUrl)window.open(currentUrl,'_blank','noopener,noreferrer');
 };
-
+document.getElementById('reopen').onclick=()=>{
+if(currentUrl)window.open(currentUrl,'_blank','noopener,noreferrer');
+};
+document.getElementById('manualDone').onclick=()=>{
+document.getElementById('doneNote').style.display='block';
+};
 document.getElementById('copy').onclick=async()=>{
 if(!currentUrl)return;
 try{
@@ -154,7 +179,6 @@ document.getElementById('resultText').textContent='URL berhasil disalin.';
 document.getElementById('resultText').textContent='Clipboard tidak tersedia; salin URL dari kotak input.';
 }
 };
-
 document.getElementById('paste').onclick=async()=>{
 try{
 input.value=await navigator.clipboard.readText();
