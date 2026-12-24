@@ -1,192 +1,170 @@
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d18">
-<title>Nord Bypasser v6.0</title>
+<meta name="theme-color" content="#080910">
+<title>Nord Bypasser</title>
 <style>
-:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#26344c;--muted:#9aa9c2;--blue:#65a7ff;--cyan:#6de1e5}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0%,#182b4b 0,transparent 38%),var(--bg);font-family:Arial,sans-serif;color:#eef4ff;display:grid;place-items:center;padding:22px}
-main{width:min(100%,580px)}
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}
-.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#07111f;font-weight:900;font-size:20px}
-.brand h1{font-size:22px;margin:0}
-.brand p{margin:4px 0 0;color:var(--muted);font-size:13px}
-.card{background:rgba(17,26,43,.95);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 60px #0006}
-.eyebrow{font-size:11px;letter-spacing:1.8px;color:var(--cyan);font-weight:700}
-.card h2{font-size:23px;margin:9px 0 8px}
-.desc{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 20px}
-label{display:block;font-size:13px;color:#cbd7eb;margin-bottom:9px}
-textarea{width:100%;min-height:100px;resize:vertical;background:#0a1221;border:1px solid var(--line);border-radius:12px;padding:14px;color:white;font:14px Arial;outline:none}
-textarea:focus{border-color:var(--blue)}
-.actions{display:flex;gap:10px;margin-top:13px;flex-wrap:wrap}
-button{border:0;border-radius:11px;padding:13px 16px;font-weight:700;cursor:pointer;font-size:14px}
-.primary{background:linear-gradient(100deg,var(--blue),var(--cyan));color:#07111f;flex:1}
-.secondary{background:#202e45;color:#eaf2ff}
-.status,.steps{margin-top:17px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#0b1424;display:none}
-.status strong{display:block;margin-bottom:5px}
-.status span,.steps p{font-size:13px;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
-.steps h3{font-size:14px;margin:0 0 8px}
-.verify-note{margin-top:12px;padding:12px;border:1px solid #355477;border-radius:10px;background:#101f35}
-.verify-note strong{display:block;font-size:13px;margin-bottom:5px}
-.verify-note p{margin:0;color:#b8c9e2;font-size:12px;line-height:1.5}
-.verify-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px}
-.verify-actions button{flex:1}
-.done{display:none;margin-top:10px;padding:10px;border-radius:9px;background:#12352f;color:#a8f0d5;font-size:12px;line-height:1.5}
-.steps ol{padding-left:20px;margin:8px 0}
-.steps li{font-size:13px;color:#cbd7eb;line-height:1.6;margin:4px 0}
-.hint{font-size:12px;color:var(--muted);line-height:1.55;margin:15px 2px 0}
-.history{margin-top:18px}
-.history h3{font-size:13px;color:#cbd7eb;margin:0 0 9px}
-.history-item{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #26344c;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
-.history-item span{flex:1}
-.history-item button{padding:7px 9px;font-size:11px}
-.foot{text-align:center;color:#71819b;font-size:11px;margin-top:18px}
+body{margin:0;background:#080910;color:#f5f5fa;font-family:Inter,Arial,sans-serif;min-height:100vh}
+header{height:72px;border-bottom:1px solid #20202d;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:#0b0c14}
+.logo{font-weight:900;font-size:21px;letter-spacing:-1px}
+.logo span{color:#9b7bff}
+.version{font-size:11px;color:#a99bd5;border:1px solid #39304f;border-radius:20px;padding:6px 10px}
+main{width:min(620px,92%);margin:90px auto 50px;text-align:center}
+.tag{font-size:11px;color:#ad91ff;letter-spacing:2px;font-weight:800}
+h1{font-size:clamp(32px,7vw,48px);letter-spacing:-2px;margin:17px 0 12px}
+h1 span{color:#a78bfa}
+.subtitle{color:#9293a6;font-size:14px;line-height:1.7;max-width:430px;margin:0 auto 35px}
+.panel{background:#11121d;border:1px solid #28283a;border-radius:17px;padding:23px;text-align:left;box-shadow:0 20px 80px #0005}
+label{display:block;font-size:12px;color:#c8c6d8;margin-bottom:11px}
+.input-wrap{display:flex;gap:8px;background:#090a12;border:1px solid #303044;border-radius:11px;padding:7px}
+input{min-width:0;flex:1;background:transparent;border:0;outline:none;color:white;padding:10px;font-size:13px}
+input::placeholder{color:#656579}
+button{border:0;cursor:pointer;border-radius:9px;font-weight:700;font-size:12px;padding:12px 17px}
+.primary{background:linear-gradient(110deg,#9771ff,#6e8dff);color:white}
+.primary:hover{filter:brightness(1.12)}
+.secondary{background:#242438;color:#ddd8f5}
+#result{display:none;margin-top:17px;padding:15px;border-radius:11px;background:#0b0c15;border:1px solid #343047}
+#result h3{font-size:14px;margin:0 0 7px}
+#message{font-size:12px;color:#a4a2b6;line-height:1.6;overflow-wrap:anywhere}
+.buttons{display:flex;gap:9px;margin-top:13px;flex-wrap:wrap}
+.buttons button{flex:1}
+#guide{display:none;margin-top:15px;padding:16px;background:#171426;border:1px solid #453765;border-radius:12px}
+#guide h3{font-size:13px;margin:0 0 10px;color:#c5adff}
+#guide ol{padding-left:20px;margin:0}
+#guide li{font-size:12px;color:#b7b3c8;line-height:1.8}
+.note{margin-top:12px;font-size:11px;color:#9691aa;line-height:1.6}
+#history{display:none;margin-top:24px;text-align:left}
+#history h3{font-size:12px;color:#b9b4ce}
+.history-item{padding:10px 0;border-top:1px solid #29283a;display:flex;align-items:center;gap:8px;font-size:11px;color:#aaa6ba}
+.history-item span{flex:1;overflow-wrap:anywhere}
+.history-item button{padding:8px}
+footer{text-align:center;color:#626174;font-size:11px;margin:25px 0}
+@media(max-width:480px){main{margin-top:65px}.panel{padding:17px}.input-wrap{flex-wrap:wrap}.input-wrap input{flex-basis:100%}.input-wrap button{flex:1}}
 </style>
 </head>
 <body>
-<main>
-<header class="brand">
-<div class="logo">N</div>
-<div><h1>Nord Bypasser</h1><p>Manual verification · LootLabs &amp; Linkvertise</p></div>
+<header>
+<div class="logo">NORD<span>.</span></div>
+<div class="version">VERSION 7.0</div>
 </header>
-<section class="card">
-<div class="eyebrow">NORD / LINK TOOLS</div>
-<h2>Periksa dan lanjutkan link.</h2>
-<p class="desc">Tempel link LootLabs atau Linkvertise. Nord akan memeriksa domain lalu membuka situs resminya agar kamu bisa menyelesaikan verifikasi sendiri.</p>
-<label for="url">Masukkan URL</label>
-<textarea id="url" placeholder="https://linkvertise.com/..."></textarea>
-<div class="actions">
-<button class="primary" id="check">Periksa Link</button>
-<button class="secondary" id="paste">Tempel</button>
+
+<main>
+<div class="tag">SIMPLE LINK CHECKER</div>
+<h1>Link tools, <span>simplified.</span></h1>
+<p class="subtitle">Check supported links and continue safely through their official websites.</p>
+
+<section class="panel">
+<label for="url">PASTE YOUR LINK</label>
+<div class="input-wrap">
+<input id="url" type="url" placeholder="https://linkvertise.com/...">
+<button class="primary" id="check">Check Link ↗</button>
 </div>
-<div class="status" id="status" role="status" aria-live="polite">
-<strong id="resultTitle"></strong>
-<span id="resultText"></span>
-<div class="actions">
-<button class="primary" id="open">Buka Situs Resmi</button>
-<button class="secondary" id="copy">Salin URL</button>
+
+<div id="result" role="status" aria-live="polite">
+<h3 id="resultTitle"></h3>
+<div id="message"></div>
+<div class="buttons">
+<button class="primary" id="open">Open Official Site ↗</button>
+<button class="secondary" id="copy">Copy URL</button>
 </div>
 </div>
-<div class="steps" id="steps">
-<h3>Langkah verifikasi manual</h3>
+
+<div id="guide">
+<h3>Manual Verification</h3>
 <ol>
-<li>Tekan <b>Buka Situs Resmi</b>.</li>
-<li>Ikuti instruksi situs, termasuk CAPTCHA jika muncul.</li>
-<li>Setelah selesai, lanjutkan melalui tombol atau petunjuk yang tersedia di situs tersebut.</li>
-<li>Kembali ke Nord jika ingin memeriksa link lain.</li>
+<li>Open the official website using the button above.</li>
+<li>Follow the website's instructions.</li>
+<li>If a CAPTCHA appears, complete it on that website.</li>
+<li>Continue using the official website's own controls.</li>
 </ol>
-<div class="verify-note">
-<strong>CAPTCHA tidak muncul?</strong>
-<p>Itu normal. Tidak semua tautan meminta CAPTCHA. Jika CAPTCHA diminta, selesaikan langsung di halaman resmi. Nord tidak membuat CAPTCHA sendiri dan tidak bisa memastikan apakah verifikasi berhasil.</p>
-<div class="verify-actions">
-<button class="secondary" id="reopen">Buka Linkvertise Lagi</button>
-<button class="secondary" id="manualDone">Saya sudah selesai</button>
+<p class="note">CAPTCHA requirements depend on the original website. Nord does not create, solve, or bypass CAPTCHA checks.</p>
 </div>
-<div class="done" id="doneNote" role="status">Kamu menandai bahwa langkah di situs sudah selesai. Status ini hanya konfirmasi manual, bukan hasil pemeriksaan dari Linkvertise.</div>
-</div>
-<p>Nord tidak membaca jawaban CAPTCHA, mendeteksi kelulusan verifikasi, atau melewati timer/iklan secara otomatis.</p>
-</div>
-<p class="hint">Pemeriksaan URL dilakukan di browser. Nord tidak mengirim link ke server.</p>
-<div class="history" id="history" hidden>
-<h3>Riwayat sesi ini</h3>
-<div id="historyList"></div>
-</div>
+
+<p class="note">Supported domains: Linkvertise and LootLabs. Always review the destination before opening downloads or entering personal information.</p>
 </section>
-<div class="foot">NORD BYPASSER · V6.0</div>
+
+<section id="history">
+<h3>RECENT LINKS</h3>
+<div id="historyList"></div>
+</section>
+
+<footer>© 2026 NORD BYPASSER · V7.0</footer>
 </main>
+
 <script>
 const input=document.getElementById('url');
-const statusBox=document.getElementById('status');
-const steps=document.getElementById('steps');
+const result=document.getElementById('result');
+const guide=document.getElementById('guide');
 let currentUrl='';
 const historyItems=[];
 
-function parseUrl(raw){
+function parseLink(raw){
 let value=raw.trim();
-if(!value)throw Error('Masukkan URL terlebih dahulu.');
+if(!value)throw Error('Please enter a URL.');
 if(!/^https?:\/\//i.test(value))value='https://'+value;
 const u=new URL(value);
-if(!['http:','https:'].includes(u.protocol))throw Error('Hanya URL HTTP atau HTTPS yang didukung.');
+if(!['http:','https:'].includes(u.protocol))throw Error('Only HTTP and HTTPS links are supported.');
 const host=u.hostname.toLowerCase().replace(/\.$/,'');
 const loot=host==='loot-link.com'||host.endsWith('.loot-link.com')||host==='lootlabs.gg'||host.endsWith('.lootlabs.gg');
-const lv=host==='linkvertise.com'||host.endsWith('.linkvertise.com');
-if(!loot&&!lv)throw Error('Domain tidak dikenali. Masukkan link LootLabs atau Linkvertise.');
-return{url:u.href,service:loot?'LootLabs':'Linkvertise'};
+const linkvertise=host==='linkvertise.com'||host.endsWith('.linkvertise.com');
+if(!loot&&!linkvertise)throw Error('Unsupported domain. Please enter a Linkvertise or LootLabs URL.');
+return{url:u.href,name:loot?'LootLabs':'Linkvertise'};
 }
 
 function renderHistory(){
-const wrap=document.getElementById('history');
+const section=document.getElementById('history');
 const list=document.getElementById('historyList');
-wrap.hidden=!historyItems.length;
+section.style.display=historyItems.length?'block':'none';
 list.innerHTML='';
 historyItems.forEach(item=>{
 const row=document.createElement('div');
 row.className='history-item';
 const span=document.createElement('span');
-span.textContent=item.service+' · '+item.url;
-const btn=document.createElement('button');
-btn.className='secondary';
-btn.textContent='Pakai';
-btn.onclick=()=>{
-input.value=item.url;
-document.getElementById('check').click();
-};
-row.append(span,btn);
+span.textContent=item.name+' · '+item.url;
+const button=document.createElement('button');
+button.className='secondary';
+button.textContent='Use';
+button.onclick=()=>{input.value=item.url;checkLink()};
+row.append(span,button);
 list.append(row);
 });
 }
 
-document.getElementById('check').onclick=()=>{
+function checkLink(){
 try{
-const found=parseUrl(input.value);
+const found=parseLink(input.value);
 currentUrl=found.url;
-document.getElementById('resultTitle').textContent=found.service+' terdeteksi';
-document.getElementById('resultText').textContent='URL valid. Buka situs resmi untuk melanjutkan verifikasi secara manual.';
-statusBox.style.display='block';
-steps.style.display='block';
-document.getElementById('doneNote').style.display='none';
+document.getElementById('resultTitle').textContent=found.name+' detected';
+document.getElementById('message').textContent='The URL format is valid. Continue on the official website.';
+result.style.display='block';
+guide.style.display='block';
 historyItems.unshift(found);
 historyItems.splice(4);
 renderHistory();
 }catch(e){
 currentUrl='';
-statusBox.style.display='block';
-steps.style.display='none';
-document.getElementById('resultTitle').textContent='Link belum valid';
-document.getElementById('resultText').textContent=e.message;
+guide.style.display='none';
+result.style.display='block';
+document.getElementById('resultTitle').textContent='Invalid link';
+document.getElementById('message').textContent=e.message;
 }
-};
+}
 
+document.getElementById('check').onclick=checkLink;
 document.getElementById('open').onclick=()=>{
 if(currentUrl)window.open(currentUrl,'_blank','noopener,noreferrer');
-};
-document.getElementById('reopen').onclick=()=>{
-if(currentUrl)window.open(currentUrl,'_blank','noopener,noreferrer');
-};
-document.getElementById('manualDone').onclick=()=>{
-document.getElementById('doneNote').style.display='block';
 };
 document.getElementById('copy').onclick=async()=>{
 if(!currentUrl)return;
 try{
 await navigator.clipboard.writeText(currentUrl);
-document.getElementById('resultText').textContent='URL berhasil disalin.';
+document.getElementById('message').textContent='URL copied to clipboard.';
 }catch{
-document.getElementById('resultText').textContent='Clipboard tidak tersedia; salin URL dari kotak input.';
-}
-};
-document.getElementById('paste').onclick=async()=>{
-try{
-input.value=await navigator.clipboard.readText();
-input.focus();
-}catch{
-document.getElementById('resultTitle').textContent='Tempel manual';
-document.getElementById('resultText').textContent='Tekan lama kotak URL, lalu pilih Tempel.';
-statusBox.style.display='block';
+document.getElementById('message').textContent='Clipboard unavailable. Please copy the URL manually.';
 }
 };
 </script>
